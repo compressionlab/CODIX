@@ -1,0 +1,42 @@
+{
+  "conventional": {
+    "positive_comparisons": 57,
+    "positive_records": 20,
+    "comparisons": 88,
+    "positive_by_mode": {
+      "CMDM1": 20,
+      "CMDM1CR": 8,
+      "CMDIS": 17,
+      "CMDISCR": 12
+    },
+    "aggregate_gain_pct": {
+      "CMDM1": 0.04168471690257913,
+      "CMDM1CR": -0.007895084869335989,
+      "CMDIS": 0.3097950406271699,
+      "CMDISCR": 0.058675533464791485
+    },
+    "short_records_with_net_gain": 1,
+    "short_records_with_header_adjusted_gain": 20
+  },
+  "neural": {
+    "positive_comparisons": 45,
+    "positive_records": 15,
+    "comparisons": 88,
+    "positive_by_mode": {
+      "CMDM1NN": 10,
+      "CMDM1CRNN": 10,
+      "CMDISNN": 13,
+      "CMDISCRNN": 12
+    },
+    "aggregate_gain_pct": {
+      "CMDM1NN": -0.043158892911465685,
+      "CMDM1CRNN": -0.0008398911563789468,
+      "CMDISNN": 0.15315846956446277,
+      "CMDISCRNN": 0.041128501829368336
+    },
+    "short_records_with_net_gain": 0,
+    "short_records_with_header_adjusted_gain": 21
+  },
+  "union_positive_main": 21,
+  "main_symbols": 167908646
+}

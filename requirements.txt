@@ -1,0 +1,4 @@
+# Direct dependencies, pinned to the validated report/profile environment.
+numpy==2.3.5
+matplotlib==3.10.8
+pandas==2.2.3

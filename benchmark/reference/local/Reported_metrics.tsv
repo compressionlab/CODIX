@@ -1,0 +1,4 @@
+dataset	score	AP	AUROC	F1	IoU	provenance
+synthetic_test	delta_CMDIS	0.740	0.722	0.668	0.501	paper; independently reproduced with CODIX
+annotated_yeast	delta_CMDIS	0.390	0.694	0.013	0.006	paper; original raw outputs unavailable at packaging
+anomaly_test	DIS	0.374	0.679	0.407	0.256	paper; independently reproduced with CODIX

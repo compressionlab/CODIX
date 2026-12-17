@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Encode with a fixed CODIX paper configuration (no tuning)."""
+import argparse
+import shlex
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / 'benchmark'))
+from configurations import COMMON, NAMES, command_options
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('input', type=Path, help='Input file (normalized ACGT sequence for the paper)')
+    p.add_argument('-o', '--output', type=Path, required=True)
+    p.add_argument('--mixing', choices=COMMON, default='neural')
+    p.add_argument('--configuration', choices=NAMES, default='CMDIS')
+    p.add_argument('--phase', choices=['main', 'short'], default='main',
+                   help='Main paper settings (default), or initial short-record settings')
+    p.add_argument('--profile', type=Path, help='Optional local information profile')
+    p.add_argument('--profile-window', type=int, default=100)
+    p.add_argument('-f', '--force', action='store_true')
+    a = p.parse_args()
+    binary = ROOT / 'CODIX'
+    if not binary.is_file():
+        p.error('Compile the codec with make first')
+    if not a.input.is_file():
+        p.error(f'Input file not found: {a.input}')
+    if a.input.resolve() == a.output.resolve():
+        p.error('Input and output must be different files')
+    if a.profile_window <= 0:
+        p.error('Profile window must be positive')
+    cmd = [str(binary), *command_options(a.mixing, a.configuration, a.phase)]
+    if a.force:
+        cmd += ['-f']
+    if a.profile is not None:
+        if a.profile.resolve() in (a.input.resolve(), a.output.resolve()):
+            p.error('Profile path must differ from input and output')
+        cmd += ['--profile', str(a.profile), '--profile-window', str(a.profile_window)]
+    cmd += ['-o', str(a.output), str(a.input.resolve())]
+    print(shlex.join(cmd), flush=True)
+    return subprocess.call(cmd)
+
+
+if __name__ == '__main__':
+    sys.exit(main())

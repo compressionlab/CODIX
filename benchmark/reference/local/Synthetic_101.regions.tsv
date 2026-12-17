@@ -1,0 +1,18 @@
+region	kind	motif	start	end	anomaly_start	anomaly_end
+A_regular_matched	matched	A	0	6000	-1	-1
+ATG_break	structured	ATG	6000	12000	8400	9600
+ATG_bimodal	structured	ATG	12000	18000	-1	-1
+ATG_bimodal_matched	matched	ATG	18000	24000	-1	-1
+Markov	background		24000	30000	-1	-1
+CG_jitter	structured	CG	30000	36000	-1	-1
+A_regular	structured	A	36000	42000	-1	-1
+ATG_regular	structured	ATG	42000	48000	-1	-1
+ATG_regular_matched	matched	ATG	48000	54000	-1	-1
+uniform	background		54000	60000	-1	-1
+CG_regular	structured	CG	60000	66000	-1	-1
+ATG_break_matched	matched	ATG	66000	72000	-1	-1
+GC_rich	background		72000	78000	-1	-1
+CG_regular_matched	matched	CG	78000	84000	-1	-1
+CG_jitter_matched	matched	CG	84000	90000	-1	-1
+CG_drift_matched	matched	CG	90000	96000	-1	-1
+CG_drift	structured	CG	96000	102000	-1	-1
